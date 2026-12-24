@@ -68,3 +68,8 @@ The time zone is Europe/Madrid, set in `addon/Dockerfile` and `display/update.py
 cd display
 uv run --with icalendar --with recurring-ical-events --with pillow --python 3.13 python -m unittest test_display
 ```
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the lettering in
+`display/glyphs.json`, which is traced from Apple's Geneva font.
