@@ -3,7 +3,9 @@
 Turns a jailbroken Kindle 4 (non-touch, 600x800) into a desk display that shows your next
 meeting and the rest of the day, drawn like a 1984 Macintosh. The interface is in Catalan.
 
-![Sample screen with made-up meetings](display/sample.png)
+![Render of the display in its case on a desk](housing/case-render.jpg)
+
+*A computer render from the case files, with made-up meetings. The case has not been printed yet.*
 
 ## Which Kindle
 
@@ -20,6 +22,8 @@ Other Kindles have not been tried. The picture size, the status bar position, th
 and buttons, but has not been printed yet.
 
 ## How it works
+
+![Sample screen with made-up meetings](display/sample.png)
 
 1. A Home Assistant add-on reads your calendars from their secret iCal links and draws a
    black and white picture every 5 minutes, from 06:00 to midnight.

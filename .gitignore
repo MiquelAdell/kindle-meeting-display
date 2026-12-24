@@ -9,6 +9,7 @@
 !/housing/
 /housing/*
 !/housing/*.stl
+!/housing/case-render.jpg
 .DS_Store
 __pycache__/
 *.pyc
