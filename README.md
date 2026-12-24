@@ -5,6 +5,20 @@ meeting and the rest of the day, drawn like a 1984 Macintosh. The interface is i
 
 ![Sample screen with made-up meetings](display/sample.png)
 
+## Which Kindle
+
+Built for one model, and tested only on it:
+
+| | |
+|---|---|
+| Model | Kindle 4 non-touch, silver (2011), D01100 |
+| Firmware | 4.1.3, jailbroken, with NiLuJe's USBNetwork for SSH |
+| Screen | 600x800, 16 greys |
+
+Other Kindles have not been tried. The picture size, the status bar position, the `eips` and
+`/dev/fb0` handling and the refresh limits are all specific to this one. The case fits its dimensions
+and buttons, but has not been printed yet.
+
 ## How it works
 
 1. A Home Assistant add-on reads your calendars from their secret iCal links and draws a
@@ -40,7 +54,8 @@ refreshes, and a full one only:
 
 ## Setup
 
-You need a jailbroken Kindle 4 with SSH access and Home Assistant with local add-ons.
+You need the [Kindle above](#which-kindle), jailbroken and with SSH access, and Home Assistant with local
+add-ons on a 64-bit ARM machine (`aarch64`), such as a Raspberry Pi.
 
 1. Run `addon/build.sh <absolute path of an empty folder>` and copy the result to
    `/addons/kindle_display` on Home Assistant. Install the add-on.
