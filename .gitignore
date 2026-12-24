@@ -1,0 +1,12 @@
+# Only the files listed here are published. Everything else in this folder
+# (SSH key, known hosts, downloads, previews) stays local.
+/*
+!/.gitignore
+!/README.md
+!/addon/
+!/display/
+.DS_Store
+__pycache__/
+*.pyc
+/addon/options.json
+calendars.conf

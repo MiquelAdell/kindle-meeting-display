@@ -1,0 +1,16 @@
+Port 22
+HostKey /data/ssh/host_ecdsa
+AuthorizedKeysFile /etc/kindle_keys
+AllowUsers display
+ForceCommand cat /data/app/kindle.png
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PermitTTY no
+PermitUserRC no
+DisableForwarding yes
+X11Forwarding no
+MaxAuthTries 3
+LoginGraceTime 20
+LogLevel ERROR

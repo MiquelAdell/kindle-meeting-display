@@ -1,0 +1,21 @@
+name: Kindle Meeting Display
+version: "1.0.0"
+slug: kindle_display
+description: Draws today's meetings for the Kindle and hands it that one picture.
+arch: [aarch64]
+startup: application
+boot: auto
+init: false
+ports:
+  22/tcp: 2233
+ports_description:
+  22/tcp: Where the Kindle collects its picture (key only)
+backup_exclude: ["app/cache/*", "app/*.png"]
+options:
+  kindle_key: ""
+  calendars: []
+schema:
+  kindle_key: str
+  calendars:
+    - type: list(work|personal)
+      url: password
