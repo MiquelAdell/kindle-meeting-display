@@ -36,6 +36,7 @@ refreshes, and a full one only:
 | `display/sample.py` | Draws sample screens with made-up meetings |
 | `display/make_glyphs.py` | Makes `glyphs.json` from the Geneva font on a Mac |
 | `addon/` | The Home Assistant add-on; `build.sh` collects its files |
+| `housing/` | 3D-printable case |
 
 ## Setup
 
@@ -48,8 +49,8 @@ You need a jailbroken Kindle 4 with SSH access and Home Assistant with local add
    - `key`: a Dropbear private key
    - `pi.conf`: `HOST=display@<Home Assistant address>` and `PORT=2233`
    - `.ssh/known_hosts`: the add-on's host key, printed in its log
-3. In the add-on's options, enter the Kindle's public key and each calendar's secret iCal link,
-   marked `work` or `personal`. Then restart the add-on.
+3. In the add-on's options, enter the Kindle's public key and your calendars (see
+   [Adding calendars](#adding-calendars)). Then restart the add-on.
 4. Add this line to `/etc/crontab/root` on the Kindle and restart cron:
 
    ```
@@ -58,9 +59,50 @@ You need a jailbroken Kindle 4 with SSH access and Home Assistant with local add
 
 To pause the display, create `/var/local/display/OFF`. Delete it to resume.
 
-Anyone with a secret iCal link can read that calendar, so keep the links out of this repository.
+## Adding calendars
+
+The display reads calendars through their secret iCal links. For Google Calendar:
+
+1. On a computer, open Google Calendar's settings and choose the calendar in the left column.
+2. Under "Integrate calendar", copy the "Secret address in iCal format". If a work account does not
+   show it, its administrator may have turned it off.
+3. In Home Assistant, open the add-on's configuration and add an entry under `calendars`:
+
+   ```yaml
+   calendars:
+     - type: work
+       url: https://calendar.google.com/calendar/ical/.../basic.ics
+     - type: personal
+       url: https://calendar.google.com/calendar/ical/.../basic.ics
+   ```
+
+4. Save and restart the add-on. Its log shows how many events it found, never their titles.
+
+`type` sets the pattern: diagonal lines for `work`, dots for `personal`. You can add several of each. An
+event that is in more than one calendar appears once. Cancelled events are left out, and so are
+invitations you declined.
+
+Other calendar services should work if they offer an `https` iCal link, but only Google Calendar has
+been used. Google can take hours to update these links, so a last-minute meeting may not appear in time.
+
+**Keep the links secret:** anyone with one can read that calendar. Never commit them. If one leaks, press
+"Reset" beside it in Google Calendar and enter the new link in the add-on.
 
 The time zone is Europe/Madrid, set in `addon/Dockerfile` and `display/update.py`.
+
+## Case
+
+`housing/` has a two-part case styled after an early Mac. It hides everything but the screen and holds the
+Kindle sideways, with the charging port on the left. It is about 192 x 140 x 72 mm.
+
+| File | Part |
+|---|---|
+| `kindle4-housing-shell.stl` | Front and body |
+| `kindle4-housing-cover.stl` | Clip-on rear cover |
+
+It is meant for PLA, with 3 walls and 20% infill. **It has not been printed yet.** The window position was
+measured from a photo and may be off by about 0.7 mm, so print the first 5 mm of the shell and check it
+against your Kindle before printing the rest.
 
 ## Tests
 
@@ -71,5 +113,5 @@ uv run --with icalendar --with recurring-ical-events --with pillow --python 3.13
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). It does not cover the lettering in
+The code and the case are under the [MIT licence](LICENSE). It does not cover the lettering in
 `display/glyphs.json`, which is traced from Apple's Geneva font.

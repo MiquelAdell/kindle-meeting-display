@@ -6,6 +6,9 @@
 !/LICENSE
 !/addon/
 !/display/
+!/housing/
+/housing/*
+!/housing/*.stl
 .DS_Store
 __pycache__/
 *.pyc
